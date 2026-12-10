@@ -117,7 +117,7 @@ async function subir(tipo: TipoDocumento, archivos: File[]) {
     subiendo[tipo] = 0
     const archivo = await prepararArchivo(original)
     if (archivo.size > TAMANO_MAXIMO) {
-      avisos.error(`"${original.name}" pesa ${tamanoLegible(archivo.size)}; el máximo es 10 MB`)
+      avisos.error(`"${original.name}" pesa ${tamanoLegible(archivo.size)}; el máximo es 4 MB`)
       continue
     }
     const datosForm = new FormData()
@@ -212,7 +212,7 @@ function guardarEntrada(tipo: TipoDocumento, el: unknown) {
           <span class="text-slate-500">{{ resumen.faltantes.join(', ') }}.</span>
         </p>
         <p class="mt-0.5 text-xs text-slate-400">
-          Fotocopias escaneadas en PDF o imagen (JPG, PNG, WEBP), hasta 10 MB cada una.
+          Fotocopias escaneadas en PDF o imagen (JPG, PNG, WEBP), hasta 4 MB cada una.
           <template v-if="puedeGestionar"
             >Puede arrastrar los archivos sobre cada requisito.</template
           >

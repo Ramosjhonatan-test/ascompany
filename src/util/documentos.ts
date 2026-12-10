@@ -65,7 +65,7 @@ export const ICONO_DOCUMENTO: Record<TipoDocumento, Component> = {
 
 /** Formatos que acepta el servidor (se validan también allá, por contenido). */
 export const ACEPTA = 'application/pdf,image/jpeg,image/png,image/webp'
-export const TAMANO_MAXIMO = 10 * 1024 * 1024
+export const TAMANO_MAXIMO = 4 * 1024 * 1024
 
 export function tamanoLegible(bytes: number) {
   if (bytes < 1024) return `${bytes} B`

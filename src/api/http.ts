@@ -47,6 +47,7 @@ export function mensajeError(e: unknown): string {
     const m = (e.response.data as { message?: string | string[] } | undefined)?.message
     if (Array.isArray(m)) return m.join('. ')
     if (typeof m === 'string') return m
+    if (e.response.status === 413) return 'El archivo es demasiado grande (máximo 4 MB)'
     if (e.response.status === 429)
       return 'Demasiados intentos. Espere un momento e intente de nuevo.'
     return `Error ${e.response.status}`
